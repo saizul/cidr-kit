@@ -20,7 +20,7 @@ Allowlists grow by copy and paste: duplicates, ranges inside other ranges, overl
 - `split`: split a network into a new prefix or into N equal subnets
 - `info`: network, netmask, first/last address, size
 - Reads arguments, files or stdin; ignores comments and blank lines; IPv4 and IPv6 mixed
-- `--format nginx|ufw|json|plain` output
+- `--format nginx|ufw|aws|json|plain` output (aws gives `IpRanges`/`Ipv6Ranges` for security group rules)
 
 ## Quick start
 
@@ -56,7 +56,6 @@ Python 3.11+, no runtime dependencies. Wheels and an sdist are attached to each 
 
 ## Roadmap and good first issues
 
-- `--format aws` for security group JSON
 - `--format cloudflare` IP list CSV
 - Expand ranges to individual IPs with a safety limit
 - `diff` command between two lists
