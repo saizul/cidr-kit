@@ -22,7 +22,6 @@ All four must pass; CI runs them on Python 3.11, 3.12 and 3.13. Tests never touc
 
 - `--format cloudflare` IP list CSV
 - Expand ranges to individual IPs with a safety limit
-- `diff` command between two lists
 - Read ranges from a URL with caching (opt-in)
 - Shell completion
 - IPv4-mapped IPv6 handling options

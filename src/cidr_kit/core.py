@@ -135,3 +135,9 @@ def info(network: str) -> dict[str, object]:
         "usable_hosts": usable,
         "private": net.is_private,
     }
+
+
+def diff(old: Iterable[str | Network], new: Iterable[str | Network]) -> dict[str, list[str]]:
+    """Address space added and removed between two lists, as merged ranges."""
+    old_m, new_m = merge(old), merge(new)
+    return {"added": subtract(new_m, old_m), "removed": subtract(old_m, new_m)}

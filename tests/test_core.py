@@ -1,6 +1,6 @@
 import pytest
 
-from cidr_kit import contains, info, merge, overlaps, parse_networks, split, subtract
+from cidr_kit import contains, diff, info, merge, overlaps, parse_networks, split, subtract
 
 
 def test_merge_adjacent():
@@ -121,3 +121,10 @@ def test_info_v4():
 def test_info_small_and_v6():
     assert info("10.0.0.0/31")["usable_hosts"] == 2
     assert info("2001:db8::/126")["size"] == 4
+
+
+def test_diff():
+    out = diff(["10.0.0.0/24", "10.0.1.0/24"], ["10.0.0.0/23", "10.0.2.0/24"])
+    assert out == {"added": ["10.0.2.0/24"], "removed": []}
+    assert diff(["10.0.0.0/23"], ["10.0.0.0/24"]) == {"added": [], "removed": ["10.0.1.0/24"]}
+    assert diff(["10.0.0.0/25", "10.0.0.128/25"], ["10.0.0.0/24"]) == {"added": [], "removed": []}

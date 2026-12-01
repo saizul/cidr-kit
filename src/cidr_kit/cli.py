@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .core import contains, info, merge, overlaps, parse_networks, split, subtract
+from .core import contains, diff, info, merge, overlaps, parse_networks, split, subtract
 
 
 def _lines(sources: list[str]) -> list[str]:
@@ -64,6 +64,10 @@ def main(argv: list[str] | None = None) -> int:
     g = sp.add_mutually_exclusive_group(required=True)
     g.add_argument("--prefix", type=int)
     g.add_argument("--count", type=int)
+    d = sub.add_parser("diff", help="address space added/removed between two lists")
+    d.add_argument("old")
+    d.add_argument("new")
+    d.add_argument("--json", action="store_true")
     i = sub.add_parser("info", help="describe a range")
     i.add_argument("network")
     args = p.parse_args(argv)
@@ -91,6 +95,18 @@ def main(argv: list[str] | None = None) -> int:
             ok = contains(nets, args.target)
             print("covered" if ok else "not covered")
             return 0 if ok else 1
+        elif args.cmd == "diff":
+            old = [x.network for x in parse_networks(_lines([args.old]))]
+            new = [x.network for x in parse_networks(_lines([args.new]))]
+            result = diff(old, new)
+            if args.json:
+                print(json.dumps(result, indent=2))
+            else:
+                for n in result["added"]:
+                    print(f"+ {n}")
+                for n in result["removed"]:
+                    print(f"- {n}")
+            return 1 if result["added"] or result["removed"] else 0
         elif args.cmd == "split":
             print("\n".join(split(args.network, new_prefix=args.prefix, count=args.count)))
         else:

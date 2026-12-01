@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- `diff` command and `diff()` API for comparing two range lists.
 - `--format aws` output with `IpRanges` and `Ipv6Ranges` lists.
 
 ## [0.1.0] - 2026-12-01

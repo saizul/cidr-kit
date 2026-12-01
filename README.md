@@ -18,6 +18,7 @@ Allowlists grow by copy and paste: duplicates, ranges inside other ranges, overl
 - `overlaps`: report pairs of ranges that overlap, with line numbers
 - `contains`: is this IP or range covered? exit code 0/1 for scripts
 - `split`: split a network into a new prefix or into N equal subnets
+- `diff`: address space added and removed between two lists (exit 1 when they differ)
 - `info`: network, netmask, first/last address, size
 - Reads arguments, files or stdin; ignores comments and blank lines; IPv4 and IPv6 mixed
 - `--format nginx|ufw|aws|json|plain` output (aws gives `IpRanges`/`Ipv6Ranges` for security group rules)
@@ -58,7 +59,6 @@ Python 3.11+, no runtime dependencies. Wheels and an sdist are attached to each 
 
 - `--format cloudflare` IP list CSV
 - Expand ranges to individual IPs with a safety limit
-- `diff` command between two lists
 - Read ranges from a URL with caching (opt-in)
 - Shell completion
 - IPv4-mapped IPv6 handling options
