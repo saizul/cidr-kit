@@ -68,3 +68,12 @@ def test_aws_format(capsys):
         "IpRanges": [{"CidrIp": "10.0.0.0/24"}],
         "Ipv6Ranges": [{"CidrIpv6": "2001:db8::/32"}],
     }
+
+
+def test_diff_cli(tmp_path, capsys):
+    a, b = tmp_path / "a.txt", tmp_path / "b.txt"
+    a.write_text("10.0.0.0/24\n")
+    b.write_text("10.0.0.0/24\n192.0.2.0/24\n")
+    assert main(["diff", str(a), str(b)]) == 1
+    assert capsys.readouterr().out.strip() == "+ 192.0.2.0/24"
+    assert main(["diff", str(a), str(a), "--json"]) == 0
