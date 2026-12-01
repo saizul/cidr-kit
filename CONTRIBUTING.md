@@ -20,7 +20,6 @@ All four must pass; CI runs them on Python 3.11, 3.12 and 3.13. Tests never touc
 
 ## Good first issues
 
-- `--format aws` for security group JSON
 - `--format cloudflare` IP list CSV
 - Expand ranges to individual IPs with a safety limit
 - `diff` command between two lists

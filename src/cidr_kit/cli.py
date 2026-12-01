@@ -31,6 +31,10 @@ def _emit(nets: list[str], fmt: str) -> None:
         print(json.dumps(nets))
     elif fmt == "nginx":
         print("\n".join(f"set_real_ip_from {n};" for n in nets))
+    elif fmt == "aws":
+        v4 = [{"CidrIp": n} for n in nets if ":" not in n]
+        v6 = [{"CidrIpv6": n} for n in nets if ":" in n]
+        print(json.dumps({"IpRanges": v4, "Ipv6Ranges": v6}, indent=2))
     elif fmt == "ufw":
         print("\n".join(f"ufw allow from {n}" for n in nets))
     else:
@@ -42,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--version", action="version", version=f"cidr-kit {__version__}")
     p.add_argument("--strict", action="store_true", help="reject ranges with host bits set")
     sub = p.add_subparsers(dest="cmd", required=True)
-    fmt = ["plain", "json", "nginx", "ufw"]
+    fmt = ["plain", "json", "nginx", "ufw", "aws"]
     m = sub.add_parser("merge", help="collapse duplicate, nested and adjacent ranges")
     m.add_argument("inputs", nargs="*", help="ranges or files (default stdin)")
     m.add_argument("--format", choices=fmt, default="plain")

@@ -59,3 +59,12 @@ def test_split_and_info(capsys):
 def test_bad_input():
     assert main(["merge", "999.1.1.1"]) == 2
     assert main(["split", "10.0.0.0/24", "--count", "3"]) == 2
+
+
+def test_aws_format(capsys):
+    assert main(["merge", "10.0.0.0/24", "2001:db8::/32", "--format", "aws"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data == {
+        "IpRanges": [{"CidrIp": "10.0.0.0/24"}],
+        "Ipv6Ranges": [{"CidrIpv6": "2001:db8::/32"}],
+    }
